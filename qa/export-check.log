@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/seed-1000-vs-1001.json"
+exit 0
+export check PASS seed-1000-vs-1001.json
+

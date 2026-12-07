@@ -1,0 +1,58 @@
+{
+  "paper": {
+    "title": "Reward-rate Policy Gradient for Efficient Machine Learning Engineering Agents",
+    "version": "arXiv 2609.36393v1",
+    "url": "https://arxiv.org/abs/2609.36393",
+    "pdf_sha256": "b226091bcdbd92828feba616b90cd4efac40e02cfd532dfd900cce866cbe9f2a"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2.1 Semi-MDP Policy Gradient",
+    "2.2 Continuous Time Bandit",
+    "3.1 Main Algorithm",
+    "3.2 Theoretical Analysis (theorem statements)",
+    "3.3 Bandit Validation",
+    "5 Conclusion and limitations",
+    "C.1 Bandit Experiments (baselines, NIW estimator, setup, arm and context design, environment families, ground truth, evaluation)",
+    "C.2 Reward-rate Predictor",
+    "D.1.1 Regret Curves"
+  ],
+  "pages_total": 49,
+  "pages_read": 12,
+  "pages_skimmed": 37,
+  "pages_read_list": [1, 2, 3, 4, 5, 6, 9, 25, 26, 27, 28, 38],
+  "figures_total": 17,
+  "figures_inspected": [
+    "Figure 2a (final regret vs K, |X| = 4), rendered from figures/bandit/summary_half_ctx.pdf as an image",
+    "Figure 10 (regret vs step, |X| = 4), rendered from figures/bandit/curves_ctx.pdf as an image"
+  ],
+  "code": {
+    "repo": "https://github.com/MuhangTian/Reward-rate-Policy-Gradient",
+    "commit": "10f388b83dea83c13e8c5e6a307f4ddae2994fae",
+    "license": "none (no LICENSE file, none stated in README)",
+    "files_read": [
+      {"path": "bandit/run_small_context.py", "lines": 135},
+      {"path": "bandit/ctx_agents.py", "lines": 155},
+      {"path": "bandit/ctx_envs.py", "lines": 30},
+      {"path": "mlebench/verl/utils/reward_rate_niw.py", "lines": 15},
+      {"path": "bandit/sbatch_small_context.sbatch", "lines": 15},
+      {"path": "README.md", "lines": 90},
+      {"path": "requirements.txt", "lines": 45}
+    ]
+  },
+  "excluded": [
+    {"path": "mlebench/", "reason": "needs Kaggle credentials, a 4B language model and GPU training; not the reproduced result"},
+    {"path": "nanogpt/", "reason": "needs 4 trainer GPUs, graders on 8 GPUs and an OpenAI-compatible API key"},
+    {"path": "bandit/run_large_context.py", "reason": "large-context study (|X| from 8 to 64, K from 70 to 160) is out of the time box"},
+    {"path": "Appendix A, B (derivation, theory proofs)", "reason": "skimmed; the reproduction does not depend on the proofs"},
+    {"path": "Sections 4.1 to 4.3, Appendix C.3, C.4, D.3", "reason": "MLE-Bench and NanoGPT results, skimmed only; no claim is drawn from them"}
+  ],
+  "open_questions": [
+    "Exact final-regret values behind Figure 2a are only shown as a log-scale plot; no table gives them, so the baseline tolerance has to be set from figure readings or from a run of the released code.",
+    "Tuning-grid figures 11 to 13 were not inspected, so the selected hyperparameters for E1, K = 5 are unknown until the released tuning is run or the figures are read.",
+    "ctx_envs.py was read only as an outline; the full environment code must be read before the baseline run.",
+    "The NIW estimator file (153 lines) was read only at its header; its forgetting factor 0.3 and 95th-percentile rule are taken from ctx_agents.py and Appendix C.2."
+  ]
+}

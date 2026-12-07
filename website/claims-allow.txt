@@ -1,0 +1,5 @@
+# Structural numbers, not results
+# arXiv identifier 2609.36393v1
+2609
+# license version in CC BY 4.0
+4.0

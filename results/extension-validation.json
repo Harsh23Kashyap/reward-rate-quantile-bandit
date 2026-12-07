@@ -1,0 +1,195 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/run1/trials.json": "f12eccc4d795493f064a59d3c37545756636f085d91c169ad7fbef82239ead42",
+  "results/extension/run1/progress.jsonl": "387b0092d100452747035be40c92e2e9a42d84177fb71ee530c85ee040812e6f",
+  "results/extension/run1/primary.json": "f873b65bd29f9602ebb23055d6e0fc639d57f2ecd4e2e85c2d0b850164827b9b",
+  "results/extension/run1/secondary.json": "0eea9800cb307378601e0040fdf6c275430da41d4f4ea93e3ef28eca5388c883"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort field equals protocol seeds 1000 to 1029",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "60 trials, one per seed and arm, no duplicates",
+   "ok": true,
+   "detail": "60 trials, 60 distinct seed-arm pairs"
+  },
+  {
+   "name": "trials sorted by (seed, arm) as written by the runner",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rho_star matches protocol 0.701491",
+   "ok": true,
+   "detail": "0.7014912688950006"
+  },
+  {
+   "name": "upstream commit matches protocol",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hyperparameters equal the sealed baseline selection",
+   "ok": true,
+   "detail": "{'lr': 0.3, 'sm': 'gage', 'smp': 2000.0}"
+  },
+  {
+   "name": "value ranges (optimal fraction in [0, 1], finite regret, |bias| < 1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "late_optimal_frac is k / 10,000 for every trial",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl rows equal trials.json rows (as multisets)",
+   "ok": true,
+   "detail": "60 progress rows"
+  },
+  {
+   "name": "primary.n recomputed",
+   "ok": true,
+   "detail": "recomputed 30, reported 30"
+  },
+  {
+   "name": "primary.treatment_wins recomputed",
+   "ok": true,
+   "detail": "recomputed 12, reported 12"
+  },
+  {
+   "name": "primary.call recomputed",
+   "ok": true,
+   "detail": "recomputed inconclusive, reported inconclusive"
+  },
+  {
+   "name": "primary.win_rate recomputed",
+   "ok": true,
+   "detail": "recomputed 0.4, reported 0.4"
+  },
+  {
+   "name": "primary.sign_test_p recomputed",
+   "ok": true,
+   "detail": "recomputed 0.361594608053565, reported 0.36159460805356514"
+  },
+  {
+   "name": "primary.median_diff recomputed",
+   "ok": true,
+   "detail": "recomputed 11.305163553997772, reported 11.305163553997772"
+  },
+  {
+   "name": "primary.mean_diff recomputed",
+   "ok": true,
+   "detail": "recomputed 28.753602992120673, reported 28.753602992120673"
+  },
+  {
+   "name": "primary.win_rate_ci95 (Clopper-Pearson) recomputed",
+   "ok": true,
+   "detail": "recomputed [0.22655764882859358, 0.5939650699481813]"
+  },
+  {
+   "name": "bootstrap interval brackets the mean difference (not recomputed: resampling stream)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary.paired_seeds recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary.treatment_bias_closer_to_zero_seeds recomputed",
+   "ok": true,
+   "detail": "recomputed 20"
+  },
+  {
+   "name": "secondary per-arm means and medians recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sealed files unchanged (results/freeze.json)",
+   "ok": true,
+   "detail": "changed: []"
+  },
+  {
+   "name": "PROTOCOL.md states cohort 1000 to 1029 and n = 30",
+   "ok": true
+  },
+  {
+   "name": "analysis receipt input hash equals trials.json sha256",
+   "ok": true,
+   "detail": "['f12eccc4d795493f064a59d3c37545756636f085d91c169ad7fbef82239ead42']"
+  },
+  {
+   "name": "analysis receipt stdout equals primary.json",
+   "ok": true
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two trial rows",
+   "rejected": true
+  },
+  {
+   "name": "change one final_regret in trials.json",
+   "rejected": true
+  },
+  {
+   "name": "change one final_regret in trials.json and progress.jsonl",
+   "rejected": true
+  },
+  {
+   "name": "drop seed 1007 (membership)",
+   "rejected": true
+  },
+  {
+   "name": "replace seed 1029 with 999 (membership)",
+   "rejected": true
+  },
+  {
+   "name": "flip arm labels on seed 1001",
+   "rejected": true
+  },
+  {
+   "name": "change reported win count",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 12,
+  "pairs": 30,
+  "sign_test_p": 0.361594608053565,
+  "win_rate_ci95": [
+   0.22655764882859358,
+   0.5939650699481813
+  ],
+  "call": "inconclusive",
+  "secondary": {
+   "paired_seeds": 30,
+   "arms": {
+    "control_p95": {
+     "mean_final_regret": 160.74684202467935,
+     "median_final_regret": 70.02107039035945,
+     "mean_late_rho_bias": 0.01588412898733079,
+     "mean_abs_late_rho_bias": 0.018387335097440654,
+     "mean_late_optimal_frac": 0.5882533333333334
+    },
+    "treatment_mean": {
+     "mean_final_regret": 189.50044501680003,
+     "median_final_regret": 68.03037363711519,
+     "mean_late_rho_bias": -0.015345185240878077,
+     "mean_abs_late_rho_bias": 0.015345185240878077,
+     "mean_late_optimal_frac": 0.5421999999999999
+    }
+   },
+   "treatment_bias_closer_to_zero_seeds": 20
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 -c <run_with_receipt wrapper> running: ./environment/.venv/bin/python ./private/runners/run_extension.py . run1 12; then ./environment/.venv/bin/python scripts/analyze.py results/extension/run1/trials.json (receipt), then scripts/secondary.py on the same file",
+ "started": "2026-12-02T02:24:09+0530",
+ "finished": "2026-12-02T02:33:41+0530",
+ "exit_code": 0,
+ "runner_seconds": 376.4,
+ "note": "started is when the heavy wrapper was invoked; it waited for the heavy lock and created results/extension/run1 at 02:27",
+ "outputs": [
+  "results/extension/run1/trials.json",
+  "results/extension/run1/progress.jsonl",
+  "results/extension/run1/primary.json",
+  "results/extension/run1/secondary.json"
+ ],
+ "receipts": 2,
+ "receipt_files": [
+  "results/extension-receipts/run1-runner.json.gz",
+  "results/extension-receipts/run1-analyze.json.gz"
+ ],
+ "primary_call": "inconclusive"
+}

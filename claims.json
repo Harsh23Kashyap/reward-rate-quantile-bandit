@@ -1,0 +1,230 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Replacing the 95th percentile with the posterior mean in NPG-NIW gave an inconclusive result: the mean had lower final regret on 12 of 30 paired seeds (win rate 0.40, 95% interval 0.227 to 0.594, sign test p = 0.362).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run1/primary.json#/treatment_wins",
+    "results/extension/run1/primary.json#/n",
+    "results/extension/run1/primary.json#/win_rate",
+    "results/extension/run1/primary.json#/win_rate_ci95",
+    "results/extension/run1/primary.json#/sign_test_p",
+    "results/extension/run1/primary.json#/call"
+   ],
+   "display_values": [
+    "95",
+    "12",
+    "30",
+    "0.40",
+    "95%",
+    "0.227",
+    "0.594",
+    "0.362"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The sealed rule needed p < 0.05 to call a difference or an interval inside 0.30 to 0.70 to call a tie; neither held.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Primary endpoint",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "0.05",
+    "0.30",
+    "0.70"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Mean final regret was 160.7 for the 95th percentile and 189.5 for the posterior mean; medians were 70.0 and 68.0.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run1/secondary.json#/arms/control_p95/mean_final_regret",
+    "results/extension/run1/secondary.json#/arms/treatment_mean/mean_final_regret",
+    "results/extension/run1/secondary.json#/arms/control_p95/median_final_regret",
+    "results/extension/run1/secondary.json#/arms/treatment_mean/median_final_regret"
+   ],
+   "display_values": [
+    "95",
+    "160.7",
+    "189.5",
+    "70.0",
+    "68.0"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Mean paired difference (treatment minus control) was +28.8, bootstrap 95% interval -58.7 to 117.7; median paired difference +11.3.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run1/primary.json#/mean_diff",
+    "results/extension/run1/primary.json#/mean_diff_ci95",
+    "results/extension/run1/primary.json#/median_diff"
+   ],
+   "display_values": [
+    "+28.8",
+    "28.8",
+    "95%",
+    "-58.7",
+    "58.7",
+    "117.7",
+    "+11.3",
+    "11.3"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Late-phase bias of the reward-rate estimate was +0.0159 for the 95th percentile and -0.0153 for the posterior mean; the mean flipped the sign of the bias at about the same size rather than removing it.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run1/secondary.json#/arms/control_p95/mean_late_rho_bias",
+    "results/extension/run1/secondary.json#/arms/treatment_mean/mean_late_rho_bias"
+   ],
+   "display_values": [
+    "95",
+    "+0.0159",
+    "0.0159",
+    "-0.0153",
+    "0.0153"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Mean absolute bias was 0.0184 versus 0.0153, and the posterior mean was closer to zero on 20 of 30 seeds.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run1/secondary.json#/arms/control_p95/mean_abs_late_rho_bias",
+    "results/extension/run1/secondary.json#/arms/treatment_mean/mean_abs_late_rho_bias",
+    "results/extension/run1/secondary.json#/treatment_bias_closer_to_zero_seeds"
+   ],
+   "display_values": [
+    "0.0184",
+    "0.0153",
+    "20",
+    "30"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Late-phase fraction of optimal actions was 0.588 for the 95th percentile and 0.542 for the posterior mean.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run1/secondary.json#/arms/control_p95/mean_late_optimal_frac",
+    "results/extension/run1/secondary.json#/arms/treatment_mean/mean_late_optimal_frac"
+   ],
+   "display_values": [
+    "95",
+    "0.588",
+    "0.542"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "In the reduced baseline, NPG-NIW had lower final regret than SPG-NIW on 15 of 20 seeds (sign test p = 0.041) and a lower median (62.2 versus 199.9), matching the paper's ordering.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md#Verdict"
+   ],
+   "display_values": [
+    "15",
+    "20",
+    "0.041",
+    "62.2",
+    "199.9"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On the mean the ordering did not hold at this scale: 210.2 for NPG-NIW versus 202.4 for SPG-NIW, a gap inside one standard error (65.6), with 6 of 20 NPG-NIW seeds above 300; this is a difference in setup (5 tuning seeds and a 3 by 3 grid instead of 30 seeds and the full grid).",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md#Verdict"
+   ],
+   "display_values": [
+    "210.2",
+    "202.4",
+    "65.6",
+    "6",
+    "20",
+    "300",
+    "5",
+    "3",
+    "30"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "C-UCB tuned had mean final regret 598.0 and C-UCB with the theoretical constants 10,568.0 over the same 20 seeds.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md#Verdict"
+   ],
+   "display_values": [
+    "598.0",
+    "10,568.0",
+    "20"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "An independent validator recomputed the primary result and passed 25 of 25 checks, rejecting 7 of 7 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "25",
+    "7"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "A clean rerun matched 60 of 60 trials within 1e-6 relative, and the primary output was identical.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/pairs_compared"
+   ],
+   "display_values": [
+    "60",
+    "1e-6"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Setup: family E1, K = 5 arms, 4 contexts, T = 30,000 steps, evaluation seeds 1000 to 1029, both arms at learning rate 0.3 and age bound 2000.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/extension-validation.json#/checks/5"
+   ],
+   "display_values": [
+    "E1",
+    "5",
+    "4",
+    "30,000",
+    "1000",
+    "1029",
+    "0.3",
+    "2000"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "Not run: the baseline at the paper's scale (30 tuning seeds, full grids, 100 evaluation seeds), a public reimplementation, other quantiles, and retuning for the posterior mean.",
+   "label": "unrun",
+   "evidence": [
+    "FINDINGS.md#Unrun"
+   ],
+   "display_values": [
+    "30",
+    "100"
+   ]
+  }
+ ]
+}

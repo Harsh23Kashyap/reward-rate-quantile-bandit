@@ -1,0 +1,34 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv, uv.lock), no rebuild; python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX set to an empty directory so no cached bytecode is read or written; new run directory",
+ "commands": [
+  "cd toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=<pkg>/private/no-pycache-rerun <pkg>/environment/.venv/bin/python -B <pkg>/private/runners/run_extension.py <pkg> rerun1 12; then the same wrapper with <pkg>/scripts/analyze.py <pkg>/results/extension/rerun1/trials.json > results/extension/rerun1/primary.json"
+ ],
+ "first_run": "results/extension/run1",
+ "rerun": "results/extension/rerun1",
+ "compared": [
+  "trials[*].final_regret",
+  "trials[*].late_rho_bias",
+  "trials[*].late_optimal_frac",
+  "hp",
+  "rho_star",
+  "cohort",
+  "upstream_commit",
+  "primary.n",
+  "primary.treatment_wins",
+  "primary.call",
+  "primary.json (exact)"
+ ],
+ "excluded_fields": [
+  "seconds",
+  "progress.jsonl t",
+  "progress.jsonl row order"
+ ],
+ "tolerances": {
+  "trials[*].*": "1e-06 relative (PROTOCOL.md Rerun tolerance)",
+  "primary.*": "exact"
+ },
+ "pairs_compared": 60,
+ "matched": true,
+ "differences": []
+}

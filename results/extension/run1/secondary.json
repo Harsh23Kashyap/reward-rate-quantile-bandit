@@ -1,0 +1,20 @@
+{
+ "paired_seeds": 30,
+ "arms": {
+  "control_p95": {
+   "mean_final_regret": 160.74684202467935,
+   "median_final_regret": 70.02107039035945,
+   "mean_late_rho_bias": 0.015884128987330794,
+   "mean_abs_late_rho_bias": 0.01838733509744065,
+   "mean_late_optimal_frac": 0.5882533333333334
+  },
+  "treatment_mean": {
+   "mean_final_regret": 189.50044501680003,
+   "median_final_regret": 68.03037363711519,
+   "mean_late_rho_bias": -0.015345185240878077,
+   "mean_abs_late_rho_bias": 0.015345185240878077,
+   "mean_late_optimal_frac": 0.5422
+  }
+ },
+ "treatment_bias_closer_to_zero_seeds": 20
+}

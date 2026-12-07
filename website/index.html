@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Which reward-rate estimate for NPG-NIW: a seed-by-seed study</title>
+  <meta name="description" content="Replacing the 95th-percentile reward-rate estimate with the posterior mean in NPG-NIW, on the paper's E1 contextual bandit, over 30 paired seeds">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of Tian and Yang, Reward-rate Policy Gradient (arXiv 2609.36393v1)</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The page reads one file, data.json, written from the validated run; the request failed or the file was not valid.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="lead" aria-labelledby="q">
+        <div class="lead-text">
+          <h1 id="q">Does NPG-NIW need its 95th-percentile reward-rate estimate?</h1>
+          <p class="paper-line">The paper trains a policy on reward minus estimated reward rate times duration, and in its contextual bandit NPG-NIW reached lower or similar regret than C-UCB and lower regret than SPG-NIW. It sets the rate estimate to the 95th percentile of a posterior and does not test other choices.</p>
+          <h2 class="finding-head">Our finding, E1 bandit, K = 5, 30 paired seeds</h2>
+          <p class="finding">Inconclusive. The posterior mean had lower final regret than the 95th percentile on <strong>12 of 30</strong> seeds (win rate 0.40, 95% interval 0.227 to 0.594, sign test p = 0.362).</p>
+          <p class="control">Control, the paper's 95th percentile on the same 30 seeds: mean final regret 160.7, median 70.0. Posterior mean: 189.5 and 68.0.</p>
+          <p class="action"><a class="button-link" href="#bench">Inspect any seed in the bench</a></p>
+        </div>
+        <figure class="saved" aria-labelledby="saved-cap">
+          <figcaption id="saved-cap">Saved example: <span class="mono" id="saved-seed"></span>, late-phase bias of the rate estimate</figcaption>
+          <div id="saved-strip"></div>
+          <dl class="pair-list" id="saved-facts"></dl>
+        </figure>
+      </section>
+
+      <div class="halves">
+        <section class="half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: reward-rate policy gradient</h2>
+          <h3>What it set out to do</h3>
+          <p>Machine learning engineering agents take actions, such as a training run, that differ a lot in how long they take. The paper maximizes reward per unit time instead of reward per step, and tests the idea on agent benchmarks and on synthetic continuous-time contextual bandits.</p>
+          <h3>Method in plain terms</h3>
+          <p>Each action earns reward r and takes time delta. The policy is updated with a natural policy gradient on r minus rho_hat times delta, where rho_hat estimates the reward rate of the current greedy policy. In the bandit, rho_hat comes from a normal-inverse-Wishart posterior over batch reward rates, read at its 95th percentile (NPG-NIW).</p>
+          <h3>What it reported for the E1 bandit, full tuning, 100 seeds</h3>
+          <p>In its figures, NPG-NIW had lower or similar regret than C-UCB and lower regret than SPG-NIW; C-UCB with its theoretical constants did much worse. The paper gives no table of bandit numbers, so we compare orderings.</p>
+        </section>
+        <section class="half" aria-labelledby="ours-h">
+          <h2 id="ours-h">Our work on the E1 bandit, K = 5</h2>
+          <h3>Reproduction: the authors' code at reduced tuning, 20 seeds</h3>
+          <p>NPG-NIW had lower final regret than SPG-NIW on 15 of 20 seeds (sign test p = 0.041) and a lower median, 62.2 versus 199.9, which matches the paper's ordering. Tuned C-UCB averaged 598.0 and C-UCB with the theoretical constants 10,568.0 over the same 20 seeds.</p>
+          <p>On the mean, this setup gave a different order: 210.2 for NPG-NIW and 202.4 for SPG-NIW, a gap inside one standard error (65.6), with 6 of 20 NPG-NIW seeds above 300. We tuned on 5 seeds over a 3 by 3 grid instead of 30 seeds and the full grid, which likely left NPG-NIW's tail uncontrolled.</p>
+          <h3>Extension: posterior mean in place of the 95th percentile, seeds 1000 to 1029</h3>
+          <p>Same agent, seeds and hyperparameters (learning rate 0.3, age bound 2000); only the rate estimate changed. Result: 12 of 30 wins for the posterior mean, p = 0.362, inconclusive under the sealed rule, which needed p &lt; 0.05 or an interval inside 0.30 to 0.70.</p>
+          <p>Mechanism, measured late in each run: the bias of rho_hat minus rho* went from +0.0159 with the 95th percentile to -0.0153 with the posterior mean. The mean flipped the sign of the bias at about the same size; it did not remove it. Mean absolute bias was 0.0184 versus 0.0153, closer to zero on 20 of 30 seeds. The late fraction of optimal actions was 0.588 versus 0.542.</p>
+          <h3>Checks on the extension</h3>
+          <p>An independent validator passed 25 of 25 checks and rejected 7 of 7 planted corruptions. A clean rerun matched 60 of 60 trials within 1e-6 relative.</p>
+        </section>
+      </div>
+
+      <section class="bench" id="bench" aria-labelledby="bench-h" tabindex="-1">
+        <h2 id="bench-h">Seed bench: E1, K = 5, 30 paired evaluation seeds</h2>
+        <p class="bench-note">Pick a seed to read both arms' measurements, pick a second seed to compare, then export the comparison. Final regret here is realized regret, so it can fall below zero on a lucky seed.</p>
+        <div class="bench-grid">
+          <div class="bench-controls">
+            <label for="seed-pick">Seed</label>
+            <select id="seed-pick"></select>
+            <label for="compare-pick">Compare with</label>
+            <select id="compare-pick"></select>
+            <div class="stepper" role="group" aria-label="Step through seeds">
+              <button type="button" id="prev">Previous seed</button>
+              <button type="button" id="next">Next seed</button>
+              <button type="button" id="play">Play all seeds</button>
+              <button type="button" id="pause">Pause</button>
+            </div>
+            <p class="mono small" id="playstate" aria-live="polite">paused</p>
+            <button type="button" id="export">Export comparison</button>
+          </div>
+          <div class="sheet" id="sheet" aria-live="polite"></div>
+        </div>
+        <figure class="chart-fig">
+          <figcaption id="chart-cap">Final regret, posterior mean minus 95th percentile, per seed. Below the rule, the posterior mean did better. Selected seed highlighted, compare seed ringed.</figcaption>
+          <div class="scroll-region" role="region" aria-labelledby="chart-cap" tabindex="0" id="chart"></div>
+        </figure>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more-h">
+        <h2 id="more-h">Details</h2>
+        <details>
+          <summary>What we replicated, extended and built</summary>
+          <p>Replicated: the paper's E1, K = 5 contextual bandit comparison, by running the authors' code at reduced tuning on 20 seeds. Extended and measured: the posterior mean against the 95th percentile inside NPG-NIW on 30 new paired seeds. Built: this bench, which reads the 60 validated trials and exports a comparison that a bundled checker verifies against the data file and claims.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <p>Setup: family E1, K = 5 arms, 4 contexts, T = 30,000 steps, evaluation seeds 1000 to 1029, both arms at learning rate 0.3 and age bound 2000. The primary endpoint is a per-seed sign test, sealed before the run.</p>
+          <p>Limits: one family, one K and one horizon. Both arms used hyperparameters chosen for the 95th percentile; the posterior mean was not retuned. Not run: the baseline at the paper's scale (30 tuning seeds, full grids, 100 evaluation seeds), a public reimplementation, other quantiles and retuning for the posterior mean.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p>Labels: actual local execution for the runs, separately implemented local validation for the validator, clean rerun for the rerun, locally frozen for the protocol. The bench data comes from results/extension/run1/trials.json; every exported file carries the package version, the data file's sha256 and claim ids.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Paper: Muhang Tian and Sherry Yang, <a href="https://arxiv.org/abs/2609.36393">Reward-rate Policy Gradient for Efficient Machine Learning Engineering Agents</a>, arXiv 2609.36393v1. The authors' code has no license, so it ran only in a private folder and is not part of this site. Design review used the unslop signs list by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Reward-rate Policy Gradient for Efficient Machine Learning Engineering Agents (Tian and Yang); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

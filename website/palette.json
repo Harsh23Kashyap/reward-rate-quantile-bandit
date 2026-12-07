@@ -1,0 +1,23 @@
+{"pairs": [
+ {"name": "light ink on page", "fg": "#1c1d17", "bg": "#f7f6f0", "kind": "text"},
+ {"name": "light secondary on page", "fg": "#4a4b42", "bg": "#f7f6f0", "kind": "text"},
+ {"name": "light muted on page", "fg": "#5e5f55", "bg": "#f7f6f0", "kind": "text"},
+ {"name": "light ink on raised", "fg": "#1c1d17", "bg": "#ffffff", "kind": "text"},
+ {"name": "light muted on raised", "fg": "#5e5f55", "bg": "#ffffff", "kind": "text"},
+ {"name": "ink on accent highlight", "fg": "#1c1d17", "bg": "#ccee00", "kind": "text"},
+ {"name": "light control pen on raised", "fg": "#33506b", "bg": "#ffffff", "kind": "text"},
+ {"name": "light treatment pen on raised", "fg": "#7a4a1e", "bg": "#ffffff", "kind": "text"},
+ {"name": "light control pen on page", "fg": "#33506b", "bg": "#f7f6f0", "kind": "text"},
+ {"name": "light treatment pen on page", "fg": "#7a4a1e", "bg": "#f7f6f0", "kind": "text"},
+ {"name": "light rule line on raised", "fg": "#1c1d17", "bg": "#ffffff", "kind": "ui"},
+ {"name": "light pressed button text", "fg": "#f7f6f0", "bg": "#1c1d17", "kind": "text"},
+ {"name": "dark ink on page", "fg": "#eeeee6", "bg": "#15160f", "kind": "text"},
+ {"name": "dark secondary on page", "fg": "#c3c4b8", "bg": "#15160f", "kind": "text"},
+ {"name": "dark muted on page", "fg": "#a6a79b", "bg": "#15160f", "kind": "text"},
+ {"name": "dark ink on raised", "fg": "#eeeee6", "bg": "#1f2018", "kind": "text"},
+ {"name": "dark muted on raised", "fg": "#a6a79b", "bg": "#1f2018", "kind": "text"},
+ {"name": "dark control pen on raised", "fg": "#9fbad3", "bg": "#1f2018", "kind": "text"},
+ {"name": "dark treatment pen on raised", "fg": "#d9a877", "bg": "#1f2018", "kind": "text"},
+ {"name": "dark accent mark on raised", "fg": "#ccee00", "bg": "#1f2018", "kind": "ui"},
+ {"name": "dark pressed button text", "fg": "#15160f", "bg": "#eeeee6", "kind": "text"}
+]}

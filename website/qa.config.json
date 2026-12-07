@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-120-bench"],
+  "colorSchemes": ["dark"],
+  "steps": [
+    {"name": "pick seed 1007", "actions": [{"select": ["#seed-pick", "1007"]}], "expect": [{"text": ["#result", "Seed 1007: posterior mean minus 95th percentile -309.9"]}]},
+    {"name": "compare with seed 1024", "actions": [{"select": ["#compare-pick", "1024"]}], "expect": [{"text": ["#sheet caption", "seed 1007 and seed 1024"]}, {"count": ["#sheet tbody tr", 4]}]},
+    {"name": "next seed", "actions": [{"click": "#next"}], "expect": [{"text": ["#sheet caption", "seed 1008"]}]},
+    {"name": "open methods", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details:nth-of-type(2) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}
